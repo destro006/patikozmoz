@@ -3,402 +3,271 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>PatiKozmos — Her patinin bir yörüngesi var</title>
-    <meta name="description" content="Sabahtan akşama, evcil dostunuzun gününe iyi gelen beslenme, oyun, yürüyüş ve dinlenme ürünleri. PatiKozmos önizleme vitrini." />
-    <meta name="theme-color" content="#14181a" />
+    <title>PatiKozmos — Birlikte, daha iyi bir hayat</title>
+    <meta name="description" content="Beslenme, oyun, yürüyüş ve dinlenme için seçilmiş evcil hayvan ürünleri. PatiKozmos önizleme vitrini." />
+    <meta name="theme-color" content="#FBF2E8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-dog-640.avif 640w, /images/hero-dog-880.avif 880w, /images/hero-dog-1280.avif 1280w, /images/hero-dog-1600.avif 1600w" imagesizes="(min-width: 1100px) 34vw, (min-width: 720px) 50vw, 86vw" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="/images/hero-pets-together-640.avif 640w, /images/hero-pets-together-960.avif 960w, /images/hero-pets-together-1280.avif 1280w, /images/hero-pets-together-1519.avif 1519w" imagesizes="(min-width: 900px) 52vw, 100vw" />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#ana-icerik">İçeriğe geç</a>
 
-    <header class="site-header" id="site-header" data-theme="dark">
+    <header class="site-header" id="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label="PatiKozmos, başa dön">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-24 16 16)" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <circle cx="16" cy="16" r="4.2" fill="currentColor" />
-            <circle class="brand-dot" cx="27.2" cy="10.6" r="2.2" />
-          </svg>
-          <span class="brand-word"><b>PATİ</b>KOZMOS</span>
+          <img class="brand-paw" src="/icons/paw.svg" alt="" width="48" height="48" />
+          <span class="brand-word">PatiKozmos</span>
         </a>
 
-        <nav class="site-nav" id="site-nav" aria-label="Ana gezinme">
+        <nav class="site-nav" aria-label="Ana gezinme">
           <ul>
-            <li><a href="#hikaye">Hikâye</a></li>
-            <li><a href="#urunler">Ürünler</a></li>
-            <li><a href="#rutin">Rutin seçici</a></li>
-            <li><a href="#bulten">Bülten</a></li>
+            <li><a href="#top" class="nav-link is-current" aria-current="true">Keşfet</a></li>
+            <li class="has-menu">
+              <button class="nav-link nav-menu-btn" id="products-menu-btn" type="button" aria-expanded="false" aria-controls="products-menu">
+                Ürünler <img src="/icons/chevron-down.svg" alt="" width="18" height="18" />
+              </button>
+              <ul class="nav-menu" id="products-menu" hidden>
+                <li><a href="#urunler" data-menu-filter="">Tüm ürünler</a></li>
+                <li><a href="#urunler" data-menu-filter="Beslenme">Beslenme</a></li>
+                <li><a href="#urunler" data-menu-filter="Oyun">Oyun</a></li>
+                <li><a href="#urunler" data-menu-filter="Yürüyüş">Yürüyüş</a></li>
+                <li><a href="#urunler" data-menu-filter="Dinlenme">Dinlenme</a></li>
+              </ul>
+            </li>
+            <li><a href="#rutin" class="nav-link">Pati Rutini</a></li>
           </ul>
         </nav>
 
         <div class="header-actions">
-          <button class="bag-btn" id="bag-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-drawer">
-            <span class="bag-label">Sepet</span>
-            <span class="bag-count" id="bag-count" aria-label="Sepette 0 ürün">0</span>
+          <button class="icon-btn" id="search-trigger" type="button" aria-haspopup="dialog" aria-controls="search-dialog">
+            <img src="/icons/search.svg" alt="" width="24" height="24" /><span class="sr-only">Ürün ara</span>
           </button>
-          <button class="menu-btn" id="menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav">
-            <span class="sr-only">Menüyü aç</span>
-            <span class="menu-lines" aria-hidden="true"></span>
+          <button class="icon-btn" id="fav-trigger" type="button" aria-haspopup="dialog" aria-controls="fav-dialog">
+            <img src="/icons/heart.svg" alt="" width="24" height="24" /><span class="sr-only">Favoriler</span>
+            <span class="badge" id="fav-count" hidden>0</span>
+          </button>
+          <button class="pill pill--mint cart-btn" id="bag-trigger" type="button" aria-haspopup="dialog" aria-controls="cart-drawer">
+            <img src="/icons/cart.svg" alt="" width="24" height="24" />
+            <span class="cart-label">Sepet</span>
+            <span class="cart-count" id="bag-count" aria-label="Sepette 0 ürün">0</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Sayfa boyunca günün saatini gösteren küçük yörünge pusulası -->
-    <div class="compass" id="compass" aria-hidden="true">
-      <svg viewBox="0 0 64 34"><path id="compass-arc" d="M4 30 A28 26 0 0 1 60 30" /><circle id="compass-dot" r="3.4" cx="4" cy="30" /></svg>
-      <span class="compass-text"><time id="compass-time">06:40</time><span id="compass-label">Şafak</span></span>
-    </div>
-
     <main id="ana-icerik" tabindex="-1">
-      <!-- ============ AÇILIŞ: ŞAFAK ============ -->
+      <!-- Hero: canlı HTML yazı + ayrı görsel katmanlar (arka şerit → evcil dostlar → ön şerit → rutin kapsülü) -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-sky" aria-hidden="true"></div>
-        <svg class="hero-orbits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <ellipse cx="1040" cy="420" rx="600" ry="300" transform="rotate(-12 1040 420)" />
-          <ellipse cx="1040" cy="420" rx="440" ry="210" transform="rotate(-12 1040 420)" />
-        </svg>
-
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="kicker reveal"><span class="kicker-dot"></span>Her patinin bir yörüngesi var.</p>
-            <h1 class="hero-title reveal" id="hero-title">
-              <span class="line">Birlikte,</span>
-              <span class="line"><em>daha iyi</em></span>
-              <span class="line">bir hayat.</span>
-            </h1>
-            <p class="hero-lead reveal">Beslenmeden oyuna, yürüyüşten dinlenmeye; onun günlük hayatına iyi gelen seçimleri, bir günün akışı içinde birlikte keşfedin.</p>
-            <div class="hero-ctas reveal">
-              <a class="btn btn--lime" href="#hikaye">Günü izle <span aria-hidden="true">↓</span></a>
-              <a class="btn btn--ghost" href="#urunler">Doğrudan seçkiye <span aria-hidden="true">↗</span></a>
+            <h1 class="hero-title enter" id="hero-title" style="--d: 0">Birlikte, daha<br class="br-lg" /> iyi bir hayat.</h1>
+            <img class="doodle enter" style="--d: 1" src="/icons/underline-heart.svg" alt="" width="340" height="64" />
+            <div class="hero-actions enter" style="--d: 2">
+              <a class="pill pill--mint pill--lg" href="#urunler">Seçkiyi keşfet</a>
+              <a class="pill pill--ivory pill--lg" href="#rutin">Rutinini bul</a>
             </div>
           </div>
 
-          <div class="hero-visual reveal">
-            <figure class="hero-photo">
-              <!--pic hero-dog|Ağzında beyaz bir lale tutarak kameraya sıcak bir bakışla oturan genç golden retriever köpek|(min-width: 1100px) 34vw, (min-width: 720px) 50vw, 86vw|hero-pic|eager-->
-            </figure>
-            <svg class="hero-ring" viewBox="0 0 600 600" aria-hidden="true">
-              <ellipse id="hero-ring-path" cx="300" cy="300" rx="290" ry="250" transform="rotate(-14 300 300)" />
-              <g transform="rotate(-14 300 300)">
-                <circle class="hero-ring-dot" r="6">
-                  <animateMotion dur="36s" repeatCount="indefinite" path="M590 300 A290 250 0 1 1 10 300 A290 250 0 1 1 590 300" />
-                </circle>
-              </g>
-            </svg>
-            <p class="hero-caption"><span>07:00</span> Sabah yürüyüşü, İstanbul</p>
-          </div>
-        </div>
-
-        <!-- Ufuk: günün yörüngesi. Beş an bu yay üzerinde. -->
-        <nav class="horizon" aria-label="Günün anlarına git">
-          <svg class="horizon-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <radialGradient id="dawn" cx="50%" cy="100%" r="60%">
-                <stop offset="0" stop-color="#f6d9a8" stop-opacity=".35" />
-                <stop offset="1" stop-color="#f6d9a8" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect x="0" y="0" width="1440" height="160" fill="url(#dawn)" />
-            <path class="horizon-fill" d="M0 160 L0 120 Q720 -50 1440 120 L1440 160 Z" />
-            <path class="horizon-line" id="horizon-line" d="M0 120 Q720 -50 1440 120" />
-          </svg>
-          <ol class="horizon-stops" id="horizon-stops">
-            <li data-at="0.14"><a href="#sabah"><time>07:00</time><span>Sabah</span></a></li>
-            <li data-at="0.32"><a href="#merak"><time>10:30</time><span>Oyun</span></a></li>
-            <li data-at="0.5"><a href="#yuruyus"><time>16:00</time><span>Yürüyüş</span></a></li>
-            <li data-at="0.68"><a href="#ogun"><time>18:30</time><span>Öğün</span></a></li>
-            <li data-at="0.86"><a href="#aksam"><time>22:00</time><span>Dinlenme</span></a></li>
-          </ol>
-        </nav>
-      </section>
-
-      <!-- ============ HİKÂYE: GÜN IŞIĞI ============ -->
-      <section class="story" id="hikaye" aria-labelledby="story-title" data-tone="sabah">
-        <div class="wrap story-intro reveal">
-          <p class="kicker kicker--ink"><span class="kicker-dot"></span>Hikâye · Bir günün yörüngesi</p>
-          <h2 class="display" id="story-title">Onun günü, <em>beş küçük an</em>dan oluşur.</h2>
-          <p class="lead">Her an bir öncekinin devamı. Işık değiştikçe ihtiyaçlar da değişir; biz de her ana iyi gelen parçaları tam yerine koyduk.</p>
-        </div>
-
-        <!-- 01 SABAH -->
-        <article class="chapter chapter--a" id="sabah" data-chapter="sabah" data-tone="sabah" aria-labelledby="ch1-title">
-          <div class="wrap chapter-grid">
-            <span class="chapter-clock" aria-hidden="true">07:00</span>
-            <div class="chapter-media reveal">
-              <figure class="frame frame--land">
-                <!--pic cat-sun|Koltukta patilerini kavuşturmuş halde dinlenen tekir kedi|(min-width: 1100px) 56vw, 92vw|zoom-pic-->
-              </figure>
-              <p class="frame-cap">Sabah dinginliği · Ev içi gözlem</p>
+          <div class="hero-scene" id="hero-scene">
+            <div class="layer layer--back" aria-hidden="true">
+              <div class="scroll-y" data-scroll="back"><div class="pointer-xy" data-pointer="0.35">
+                <!--pic ribbon-mint-back||(min-width: 900px) 75vw, 150vw|ribbon-img|eager-->
+              </div></div>
             </div>
-            <div class="chapter-copy reveal">
-              <p class="chapter-meta"><span class="chip-time">07:00</span> 01 — Sabah</p>
-              <h3 class="chapter-title" id="ch1-title">Onu <em>fark et.</em></h3>
-              <p class="chapter-lede">Küçük alışkanlıkları, kocaman bir dünyayı anlatır.</p>
-              <p class="chapter-body">Sabah güneşinin vurduğu köşeyi seçmesi, su kabına yaklaşma hızı ya da kapı sesine verdiği ilk tepki… İyi bir bakım, onun sessiz tercihlerini fark etmekle başlar.</p>
-              <a class="text-link" href="#rutin">Ritmini anlat, seçkiyi birlikte çıkaralım <span aria-hidden="true">→</span></a>
+            <div class="layer layer--pets">
+              <div class="pointer-xy" data-pointer="1"><div class="enter enter--pets"><div class="drift drift--pets">
+                <!--pic hero-pets-together|Mint örgü battaniye üzerinde başını kediye yaslamış gülümseyen golden retriever ve gözleri kapalı huzurla uzanan tekir kedi|(min-width: 900px) 52vw, 100vw|pets-img|eager-->
+              </div></div></div>
             </div>
-          </div>
-        </article>
-
-        <!-- 02 MERAK -->
-        <article class="chapter chapter--b" id="merak" data-chapter="merak" data-tone="merak" aria-labelledby="ch2-title">
-          <div class="wrap chapter-grid">
-            <span class="chapter-clock" aria-hidden="true">10:30</span>
-            <div class="chapter-copy reveal">
-              <p class="chapter-meta"><span class="chip-time">10:30</span> 02 — Merak ve oyun</p>
-              <h3 class="chapter-title" id="ch2-title">Birlikte <em>keşfet.</em></h3>
-              <p class="chapter-lede">Oyun, birlikte kurduğunuz en güzel dil.</p>
-              <p class="chapter-body">Merakla takip edilen bir top ya da birlikte geçirilen on dakikalık hareket, evin içindeki enerjiyi tazeler. Doğru oyuncak hem zihnini canlı tutar hem aranızdaki güveni güçlendirir.</p>
-              <div class="moment-picks" data-picks="orbit-track-toy,shore-fetch-ball"></div>
-            </div>
-            <div class="chapter-media reveal">
-              <figure class="frame frame--port">
-                <!--pic cat-play|Ahşap masadan merakla yukarı bakan kızıl tüylü kedi|(min-width: 1100px) 36vw, 86vw|zoom-pic-->
-              </figure>
-              <button class="inset" type="button" data-view="orbit-track-toy" data-depth="0.06" aria-label="Orbit Top Yakalama Kedi Oyuncağı: ürünü incele">
-                <!--pic product-cat-toy||180px-->
-                <span class="inset-tag">Orbit oyuncak <span aria-hidden="true">+</span></span>
-              </button>
-              <p class="frame-cap">Paylaşılan merak · Günlük hareket</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03 YÜRÜYÜŞ -->
-        <article class="chapter chapter--c" id="yuruyus" data-chapter="yuruyus" data-tone="yuruyus" aria-labelledby="ch3-title">
-          <div class="wrap chapter-grid">
-            <span class="chapter-clock" aria-hidden="true">16:00</span>
-            <div class="chapter-media reveal">
-              <figure class="frame frame--pano">
-                <!--pic dogs-golden-run|Gün batımına doğru toprak patikada birlikte koşan iki köpek|(min-width: 1100px) 82vw, 96vw|zoom-pic-->
-              </figure>
-              <button class="inset inset--left" type="button" data-view="golden-trail-set" data-depth="0.06" aria-label="Konforlu Göğüs Tasması ve Yürüyüş Seti: ürünü incele">
-                <!--pic product-harness||180px-->
-                <span class="inset-tag">Yürüyüş seti <span aria-hidden="true">+</span></span>
-              </button>
-              <p class="frame-cap">Akşamüstü patikası · Açık hava</p>
-            </div>
-            <div class="chapter-copy chapter-copy--split reveal">
-              <div>
-                <p class="chapter-meta"><span class="chip-time">16:00</span> 03 — Yürüyüş</p>
-                <h3 class="chapter-title" id="ch3-title">Dışarıda, <em>yeni kokular.</em></h3>
-                <p class="chapter-lede">Günün en geniş yörüngesi kapının dışında başlar.</p>
+            <div class="layer layer--front" aria-hidden="true">
+              <div class="scroll-y" data-scroll="front">
+                <!--pic ribbon-ivory-front||(min-width: 900px) 90vw, 180vw|ribbon-img|eager-->
               </div>
-              <div>
-                <p class="chapter-body">Tanıdık patikalar, yeni kokular ve yanında yürüyen bir dost. Boynunu yormayan bir tasma ve çekme basıncını göğse yayan bir set, keşfi ikiniz için de daha keyifli kılar.</p>
-                <div class="moment-picks" data-picks="golden-trail-set,agathe-leather-collar"></div>
+            </div>
+            <div class="layer layer--pill">
+              <div class="drift drift--pill">
+                <img class="rays" src="/icons/accent-rays.svg" alt="" width="64" height="52" />
+                <a class="pill pill--ivory routine-pill" href="#rutin">
+                  <span class="paw-dot"><img src="/icons/paw.svg" alt="" width="26" height="26" /></span>
+                  Pati Rutini
+                  <img src="/icons/chevron-right.svg" alt="" width="20" height="20" />
+                </a>
               </div>
             </div>
           </div>
-        </article>
-
-        <!-- 04 ÖĞÜN -->
-        <article class="chapter chapter--d" id="ogun" data-chapter="ogun" data-tone="ogun" aria-labelledby="ch4-title">
-          <div class="wrap chapter-grid">
-            <span class="chapter-clock" aria-hidden="true">18:30</span>
-            <div class="chapter-media reveal">
-              <figure class="frame frame--port">
-                <!--pic golden-portrait|Mavi fon önünde dilini çıkarmış, keyifle bakan golden retriever|(min-width: 1100px) 36vw, 86vw|zoom-pic-->
-              </figure>
-              <button class="inset" type="button" data-view="labyrinth-bowl" data-depth="0.06" aria-label="Labyrinth Yavaş Beslenme Kabı: ürünü incele">
-                <!--pic product-bowl||180px-->
-                <span class="inset-tag">Labyrinth kap <span aria-hidden="true">+</span></span>
-              </button>
-              <p class="frame-cap">Akşam öğünü · Sakin bir ritüel</p>
-            </div>
-            <div class="chapter-copy reveal">
-              <p class="chapter-meta"><span class="chip-time">18:30</span> 04 — Öğün ve bakım</p>
-              <h3 class="chapter-title" id="ch4-title">İyi geleni <em>seç.</em></h3>
-              <p class="chapter-lede">Her küçük seçim, onun hayatına dokunur.</p>
-              <p class="chapter-body">Hızlı yemeği dengeleyen bir mama kabı, öğünü bir telaştan sakin bir ritüele dönüştürür. Günlük rutinine uyum sağlayan parçaları bu yüzden tek tek seçtik.</p>
-              <div class="moment-picks" data-picks="labyrinth-bowl"></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Hikâyeden seçkiye köprü -->
-        <div class="wrap bridge reveal">
-          <svg class="bridge-path" viewBox="0 0 400 120" aria-hidden="true"><path d="M2 10 C 120 120, 280 120, 398 10" /></svg>
-          <p>Gün henüz bitmedi. Akşam gelmeden önce, bütün anların seçkisine bir göz atın.</p>
         </div>
       </section>
 
-      <!-- ============ SEÇKİ ============ -->
-      <section class="catalog" id="urunler" aria-labelledby="catalog-title">
-        <div class="wrap">
-          <div class="catalog-head">
-            <div class="reveal">
-              <p class="kicker kicker--ink"><span class="kicker-dot"></span>PatiKozmos seçkisi</p>
-              <h2 class="display" id="catalog-title">Günün her anı <em>için.</em></h2>
-              <p class="lead">Altı parça, dört an. Fiyatlar önizleme sürümüne ait <strong>örnek</strong> tutarlardır; stok ve kargo bilgisi henüz bağlı değildir.</p>
-            </div>
-            <div class="filters reveal" role="group" aria-label="Güne ve kategoriye göre filtrele" id="filters"></div>
-          </div>
-          <p class="result-count" id="filter-result-count" aria-live="polite"></p>
-          <ul class="product-grid" id="product-grid"></ul>
+      <!-- Kategoriler: seçkiyi filtreler -->
+      <section class="categories wrap" aria-label="Kategoriler">
+        <div class="cat-row" id="filters" role="group" aria-label="Kategoriye göre filtrele">
+          <button class="cat" type="button" data-filter="Beslenme" aria-pressed="false" style="--i: 0">
+            <span class="cat-img"><!--pic product-bowl||120px|cat-pic--></span>
+            <span class="cat-name">Beslenme</span>
+            <img class="cat-arrow" src="/icons/chevron-right.svg" alt="" width="22" height="22" />
+          </button>
+          <button class="cat cat--wand" type="button" data-filter="Oyun" aria-pressed="false" style="--i: 1">
+            <span class="cat-img"><!--pic product-feather-wand||120px|cat-pic--></span>
+            <span class="cat-name">Oyun</span>
+            <img class="cat-arrow" src="/icons/chevron-right.svg" alt="" width="22" height="22" />
+          </button>
+          <button class="cat" type="button" data-filter="Yürüyüş" aria-pressed="false" style="--i: 2">
+            <span class="cat-img"><!--pic product-collar||120px|cat-pic--></span>
+            <span class="cat-name">Yürüyüş</span>
+            <img class="cat-arrow" src="/icons/chevron-right.svg" alt="" width="22" height="22" />
+          </button>
+          <button class="cat" type="button" data-filter="Dinlenme" aria-pressed="false" style="--i: 3">
+            <span class="cat-img"><!--pic product-bed||120px|cat-pic--></span>
+            <span class="cat-name">Dinlenme</span>
+            <img class="cat-arrow" src="/icons/chevron-right.svg" alt="" width="22" height="22" />
+          </button>
         </div>
       </section>
 
-      <!-- ============ SENİN YÖRÜNGEN ============ -->
-      <section class="routine" id="rutin" aria-labelledby="routine-title">
-        <div class="wrap">
-          <div class="routine-card">
-            <div class="routine-form-col">
-              <p class="kicker kicker--ink"><span class="kicker-dot"></span>Pati rutini seçici · Üç adım</p>
-              <h2 class="display display--sm" id="routine-title">Onun <em>yörüngesini</em> çizelim.</h2>
-              <p class="lead">Türünü, günlük temposunu ve şu anki önceliğinizi seçin; katalogdaki uygun ürünleri nedenleriyle birlikte sıralayalım.</p>
-
-              <form class="routine-form" id="routine-form" novalidate>
-                <svg class="routine-path" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true"><path d="M20 10 C 4 80, 36 150, 20 220 S 20 290, 20 290" /></svg>
-                <fieldset class="step">
-                  <legend><span class="step-no">1</span> Evcil dostunuz</legend>
-                  <div class="choice-row">
-                    <label class="choice"><input type="radio" name="species" value="kopek" checked /><span>Köpek</span></label>
-                    <label class="choice"><input type="radio" name="species" value="kedi" /><span>Kedi</span></label>
-                  </div>
-                </fieldset>
-                <fieldset class="step">
-                  <legend><span class="step-no">2</span> Günlük ritmi</legend>
-                  <div class="choice-row">
-                    <label class="choice"><input type="radio" name="rhythm" value="merakli" checked /><span>Meraklı ve oyuncu</span></label>
-                    <label class="choice"><input type="radio" name="rhythm" value="sakin" /><span>Sakin ev içi</span></label>
-                    <label class="choice"><input type="radio" name="rhythm" value="acik-hava" /><span>Açık hava tutkunu</span></label>
-                  </div>
-                </fieldset>
-                <fieldset class="step">
-                  <legend><span class="step-no">3</span> Şu anki önceliğiniz</legend>
-                  <div class="choice-row">
-                    <label class="choice"><input type="radio" name="focus" value="beslenme" checked /><span>Dengeli beslenme</span></label>
-                    <label class="choice"><input type="radio" name="focus" value="oyun" /><span>Birlikte oyun</span></label>
-                    <label class="choice"><input type="radio" name="focus" value="yuruyus" /><span>Yürüyüş ve keşif</span></label>
-                    <label class="choice"><input type="radio" name="focus" value="dinlenme" /><span>Huzurlu dinlenme</span></label>
-                  </div>
-                </fieldset>
-              </form>
-            </div>
-
-            <div class="routine-results">
-              <div aria-live="polite" aria-atomic="true">
-                <p class="routine-summary" id="routine-summary"></p>
-                <ol class="rec-list" id="rec-list"></ol>
-              </div>
-              <p class="routine-note">Öneriler yalnızca bu önizlemedeki altı ürün arasından, seçtiğiniz üç cevaba göre hesaplanır. Veteriner tavsiyesi yerine geçmez.</p>
-            </div>
-          </div>
+      <!-- Seçki -->
+      <section class="products wrap" id="urunler" aria-labelledby="products-title">
+        <div class="products-bar">
+          <h2 class="products-title" id="products-title">Seçki</h2>
+          <p class="products-status" id="filter-result-count" role="status" aria-live="polite">4 ürün</p>
+          <button class="text-btn" id="filter-clear" type="button" hidden>Tümünü göster</button>
         </div>
+        <ul class="product-grid" id="product-grid"></ul>
+        <p class="trust-note">Fiyatlar önizleme için örnektir · Stok ve kargo henüz bağlı değil · Sepet yalnızca bu tarayıcıda tutulur</p>
       </section>
 
-      <!-- ============ KAPANIŞ: GECE ============ -->
-      <div class="night" id="gece">
-        <svg class="night-horizon" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-          <path class="night-fill" d="M0 0 L0 40 Q720 210 1440 40 L1440 0 Z" />
-        </svg>
-
-        <article class="chapter chapter--night" id="aksam" data-chapter="aksam" aria-labelledby="ch5-title">
-          <div class="wrap chapter-grid">
-            <span class="chapter-clock" aria-hidden="true">22:00</span>
-            <div class="chapter-media reveal">
-              <figure class="frame frame--port frame--night">
-                <!--pic product-cat-bed|Yumuşak gri pelüş kenarlı yatağın içinde patisini uzatarak uyuyan üç renkli kedi|(min-width: 1100px) 36vw, 86vw|zoom-pic-->
-              </figure>
-              <p class="frame-cap">Gece · Ona ait bir köşe</p>
-            </div>
-            <div class="chapter-copy reveal">
-              <p class="chapter-meta"><span class="chip-time">22:00</span> 05 — Dinlenme</p>
-              <h3 class="chapter-title" id="ch5-title">Yörünge <em>tamamlanır.</em></h3>
-              <p class="chapter-lede">Gün, en güvendiği köşede kıvrılarak biter.</p>
-              <p class="chapter-body">Oyun, yürüyüş ve öğünden sonra geriye tek bir ihtiyaç kalır: sıcak, sessiz ve ona ait bir yer. İyi bir dinlenme, yarının merakını hazırlar.</p>
-              <div class="moment-picks" data-picks="bolster-calm-bed"></div>
+      <!-- Pati Rutini -->
+      <section class="routine wrap" id="rutin" aria-labelledby="routine-title">
+        <div class="routine-card">
+          <div class="routine-head">
+            <span class="paw-dot paw-dot--lg" aria-hidden="true"><img src="/icons/paw.svg" alt="" width="34" height="34" /></span>
+            <div>
+              <h2 id="routine-title">Pati Rutini</h2>
+              <p>Üç seçim yapın; seçkideki uygun ürünleri nedenleriyle gösterelim.</p>
             </div>
           </div>
-        </article>
 
-        <section class="newsletter" id="bulten" aria-labelledby="news-title">
-          <div class="wrap news-grid">
-            <div class="news-orbit" aria-hidden="true">
-              <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="160" /><circle cx="200" cy="200" r="104" /><circle class="news-orbit-dot" cx="360" cy="200" r="4" /></svg>
-              <span class="orbit-pet orbit-pet--a"><!--pic cat-sun||120px--></span>
-              <span class="orbit-pet orbit-pet--b"><!--pic golden-portrait||120px--></span>
-              <span class="orbit-pet orbit-pet--c"><!--pic cat-play||120px--></span>
-              <span class="orbit-pet orbit-pet--d"><!--pic dogs-golden-run||120px--></span>
-              <span class="orbit-core">Yarın<br />07:00</span>
-            </div>
-
-            <div class="news-copy">
-              <p class="kicker"><span class="kicker-dot"></span>Bülten önizlemesi</p>
-              <h2 class="display display--sm" id="news-title">Her gün, <em>biraz daha yakın.</em></h2>
-              <p class="lead">Yeni mevsim ürünleri ve günlük bakım notları için bülten formunu deneyebilirsiniz. Bu sürüm yalnızca yerel bir önizlemedir: adresiniz hiçbir sunucuya gönderilmez ve kaydedilmez.</p>
-
-              <form class="news-form" id="news-form" novalidate>
-                <label for="news-email">E-posta adresiniz</label>
-                <div class="news-row">
-                  <input id="news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ornek@posta.com" aria-describedby="news-msg" required />
-                  <button class="btn btn--lime" type="submit">Önizlemede dene</button>
+          <div class="routine-body">
+            <form class="routine-form" id="routine-form">
+              <fieldset class="stage" data-stage="0">
+                <legend><span class="stage-no" aria-hidden="true">1</span> Evcil dostunuz</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="species" value="kopek" checked /><span>Köpek</span></label>
+                  <label class="choice"><input type="radio" name="species" value="kedi" /><span>Kedi</span></label>
                 </div>
-                <p class="form-msg" id="news-msg" role="status"></p>
-              </form>
-            </div>
-          </div>
-        </section>
+              </fieldset>
+              <fieldset class="stage" data-stage="1">
+                <legend><span class="stage-no" aria-hidden="true">2</span> Günlük ritmi</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="rhythm" value="merakli" checked /><span>Meraklı ve oyuncu</span></label>
+                  <label class="choice"><input type="radio" name="rhythm" value="sakin" /><span>Sakin ev içi</span></label>
+                  <label class="choice"><input type="radio" name="rhythm" value="acik-hava" /><span>Açık hava tutkunu</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="stage" data-stage="2">
+                <legend><span class="stage-no" aria-hidden="true">3</span> Bugünkü önceliğiniz</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="focus" value="beslenme" checked /><span>Beslenme</span></label>
+                  <label class="choice"><input type="radio" name="focus" value="oyun" /><span>Oyun</span></label>
+                  <label class="choice"><input type="radio" name="focus" value="yuruyus" /><span>Yürüyüş</span></label>
+                  <label class="choice"><input type="radio" name="focus" value="dinlenme" /><span>Dinlenme</span></label>
+                </div>
+              </fieldset>
+            </form>
 
-        <footer class="site-footer" id="site-footer">
-          <div class="wrap">
-            <div class="farewell">
-              <p class="farewell-line">İyi geceler.<br /><em>Yarın, yeni bir yörünge.</em></p>
-              <a class="btn btn--ghost" href="#top">Sabaha dön <span aria-hidden="true">↑</span></a>
-            </div>
-            <div class="footer-inner">
-              <a class="brand" href="#top" aria-label="PatiKozmos, başa dön">
-                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-                  <ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-24 16 16)" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <circle cx="16" cy="16" r="4.2" fill="currentColor" />
-                  <circle class="brand-dot" cx="27.2" cy="10.6" r="2.2" />
-                </svg>
-                <span class="brand-word"><b>PATİ</b>KOZMOS</span>
-              </a>
-              <nav aria-label="Alt gezinme">
-                <ul class="footer-nav">
-                  <li><a href="#hikaye">Hikâye</a></li>
-                  <li><a href="#urunler">Ürünler</a></li>
-                  <li><a href="#rutin">Rutin seçici</a></li>
-                  <li><a href="#bulten">Bülten</a></li>
-                </ul>
-              </nav>
-            </div>
-            <div class="footer-base">
-              <span>© 2026 PatiKozmos</span>
-              <span>Önizleme vitrini · Örnek fiyatlar · Sepet ve bülten yalnızca tarayıcınızda çalışır; ödeme alınmaz, sipariş oluşturulmaz.</span>
+            <div class="routine-result" aria-live="polite">
+              <p class="result-summary" id="routine-summary"></p>
+              <ul class="rec-list" id="rec-list"></ul>
+              <p class="fine">Öneriler yalnızca bu seçkideki ürünlerin tür, ritim ve öncelik bilgilerinden hesaplanır; veteriner tavsiyesi yerine geçmez.</p>
             </div>
           </div>
-        </footer>
-      </div>
+        </div>
+      </section>
+
+      <!-- Bülten (yalnızca yerel doğrulama) -->
+      <section class="newsletter wrap" id="bulten" aria-labelledby="news-title">
+        <div class="news-card">
+          <div>
+            <h2 id="news-title">Yeni ürünlerden ilk siz haberdar olun.</h2>
+            <p>Bu bir önizlemedir: adresiniz hiçbir yere gönderilmez ve kaydedilmez.</p>
+          </div>
+          <form class="news-form" id="news-form" novalidate>
+            <label for="news-email">E-posta adresiniz</label>
+            <div class="news-row">
+              <input id="news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ornek@posta.com" aria-describedby="news-msg" />
+              <button class="pill pill--mint" type="submit">Önizlemede dene</button>
+            </div>
+            <p class="form-msg" id="news-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
 
-    <!-- ÜRÜN DETAYI -->
-    <dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-title">
+    <footer class="site-footer">
+      <div class="footer-wave" aria-hidden="true"><div class="scroll-y" data-scroll="footer"><!--pic ribbon-footer||100vw|ribbon-img--></div></div>
+      <div class="footer-body">
+        <div class="wrap footer-inner">
+          <a class="brand brand--sm" href="#top" aria-label="PatiKozmos, başa dön">
+            <img class="brand-paw" src="/icons/paw.svg" alt="" width="36" height="36" />
+            <span class="brand-word">PatiKozmos</span>
+          </a>
+          <nav aria-label="Alt gezinme">
+            <ul class="footer-nav">
+              <li><a href="#top">Keşfet</a></li>
+              <li><a href="#urunler">Ürünler</a></li>
+              <li><a href="#rutin">Pati Rutini</a></li>
+              <li><a href="#bulten">Bülten</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="wrap footer-note">© 2026 PatiKozmos · Önizleme vitrini: fiyatlar örnektir; sepet, favoriler ve bülten yalnızca tarayıcınızda çalışır. Ödeme alınmaz, sipariş oluşturulmaz.</p>
+      </div>
+    </footer>
+
+    <!-- Ürün detayı -->
+    <dialog class="sheet product-dialog" id="product-dialog" aria-labelledby="pd-title">
       <div class="pd-inner" id="pd-content"></div>
     </dialog>
 
-    <!-- SEPET -->
-    <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <!-- Arama -->
+    <dialog class="sheet small-dialog" id="search-dialog" aria-labelledby="search-title">
+      <div class="dlg-top">
+        <h2 id="search-title">Ürün ara</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Aramayı kapat">×</button>
+      </div>
+      <label class="sr-only" for="search-input">Ürün adı veya kategori</label>
+      <input class="search-input" id="search-input" type="search" placeholder="Mama kabı, oyuncak, yatak…" autocomplete="off" />
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <ul class="mini-list" id="search-results"></ul>
+    </dialog>
+
+    <!-- Favoriler -->
+    <dialog class="sheet small-dialog" id="fav-dialog" aria-labelledby="fav-title">
+      <div class="dlg-top">
+        <h2 id="fav-title">Favoriler</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Favorileri kapat">×</button>
+      </div>
+      <div id="fav-body"></div>
+      <p class="fine">Favoriler yalnızca bu tarayıcıda saklanır.</p>
+    </dialog>
+
+    <!-- Sepet -->
+    <dialog class="sheet cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
       <div class="cart-inner">
-        <header class="cart-head">
+        <div class="dlg-top">
           <div>
             <h2 id="cart-title">Sepetiniz</h2>
             <p class="cart-sub" id="cart-sub">0 ürün · önizleme</p>
           </div>
-          <button class="icon-btn" type="button" data-close aria-label="Sepeti kapat">×</button>
-        </header>
+          <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Sepeti kapat">×</button>
+        </div>
         <div class="cart-body" id="cart-body"></div>
-        <footer class="cart-foot" id="cart-foot">
-          <div class="cart-total"><span>Önizleme ara toplamı</span><strong id="cart-subtotal">₺ 0</strong></div>
-          <p class="cart-note">Bu bir önizleme vitrini: ödeme, kargo ve stok servisi bağlı değil, sipariş oluşturulmaz. Sepetiniz yalnızca bu tarayıcıda saklanır.</p>
-          <button class="btn btn--dark btn--block" type="button" id="cart-summary-btn">Sepet özetini kopyala</button>
-          <p class="form-msg" id="cart-msg" role="status"></p>
-        </footer>
+        <div class="cart-foot" id="cart-foot" hidden>
+          <div class="cart-total"><span>Ara toplam</span><strong id="cart-subtotal">₺ 0</strong></div>
+          <p class="fine">Örnek fiyatlarla hesaplanır. Ödeme alınmaz, sipariş oluşturulmaz.</p>
+          <button class="pill pill--mint pill--block" id="cart-summary-btn" type="button">Sepet özetini kopyala</button>
+          <p class="form-msg" id="cart-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </dialog>
 

@@ -1,0 +1,375 @@
+{
+  "brand": "PatiKozmos",
+  "version": 1,
+  "reference": "reference/approved-design.png",
+  "note": "Reference-guided recreated assets, not exact pixel extractions; all visible site copy must be HTML.",
+  "assets": [
+    {
+      "key": "background-cream",
+      "path": "assets/background-cream.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "hasAlphaChannel": false,
+      "expectedTransparent": false,
+      "nonOpaquePixelRatio": 0.0,
+      "visibleBoundsAlpha16": null,
+      "purpose": "Background plate, or match with CSS",
+      "suggestedZIndex": 0,
+      "sha256": "5779d355087e78c90e2a2850680d27fe4dad8020dd054e4335d0007d8460e95c"
+    },
+    {
+      "key": "blanket-mint",
+      "path": "assets/blanket-mint.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.6631,
+      "visibleBoundsAlpha16": [
+        41,
+        209,
+        2123,
+        557
+      ],
+      "purpose": "Optional support for separate pets only",
+      "suggestedZIndex": 9,
+      "sha256": "36df9afd49b0d5eb914ec686283d251296a89e211a35abd3aeedb9c363847e9a"
+    },
+    {
+      "key": "hero-cat",
+      "path": "assets/hero-cat.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.5426,
+      "visibleBoundsAlpha16": [
+        71,
+        23,
+        1721,
+        839
+      ],
+      "purpose": "Optional independent cat; not with combined pets",
+      "suggestedZIndex": 12,
+      "sha256": "407017db2dc71ec07725685125b4891ba6008032f2bcd3452d4594c4c6d37270"
+    },
+    {
+      "key": "hero-dog",
+      "path": "assets/hero-dog.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.5319,
+      "visibleBoundsAlpha16": [
+        50,
+        25,
+        1393,
+        999
+      ],
+      "purpose": "Optional independent dog; not with combined pets",
+      "suggestedZIndex": 11,
+      "sha256": "d7e4d896b35e493088c5a36c6f10c9bdb888a54d9d5024fbe8e2785de52796df"
+    },
+    {
+      "key": "hero-pets-together",
+      "path": "assets/hero-pets-together.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.4937,
+      "visibleBoundsAlpha16": [
+        16,
+        29,
+        1507,
+        970
+      ],
+      "purpose": "Default hero pets and blanket, use as one group",
+      "suggestedZIndex": 10,
+      "sha256": "6a908e89585af028d6001fcd066e030f017c65965781ff05d481e95d8e51e93e"
+    },
+    {
+      "key": "product-bed",
+      "path": "assets/product-bed.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.3964,
+      "visibleBoundsAlpha16": [
+        55,
+        128,
+        1483,
+        916
+      ],
+      "purpose": "Isolated bed; category and detail view",
+      "suggestedZIndex": 2,
+      "sha256": "53ecc1e094cab7830119ae306ce88dcac9f96fd64e9be1df4493d995cbaeec83"
+    },
+    {
+      "key": "product-bowl",
+      "path": "assets/product-bowl.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.578,
+      "visibleBoundsAlpha16": [
+        184,
+        179,
+        1351,
+        871
+      ],
+      "purpose": "Isolated bowl; category and detail view",
+      "suggestedZIndex": 2,
+      "sha256": "9a067e0995b6e9b702c80d8ba2b9b675c6bb5cf4b8c11336c4e39f3b57a02e1f"
+    },
+    {
+      "key": "product-collar",
+      "path": "assets/product-collar.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.6072,
+      "visibleBoundsAlpha16": [
+        151,
+        134,
+        1385,
+        912
+      ],
+      "purpose": "Isolated collar; category and detail view",
+      "suggestedZIndex": 2,
+      "sha256": "8cd6a3dac3890fcaf4bebf49cdbef10e67cf3fde63e488ea5b8a8ab0d2be9ed1"
+    },
+    {
+      "key": "product-feather-wand",
+      "path": "assets/product-feather-wand.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.8349,
+      "visibleBoundsAlpha16": [
+        45,
+        82,
+        1492,
+        953
+      ],
+      "purpose": "Isolated feather wand; category and detail view",
+      "suggestedZIndex": 2,
+      "sha256": "b078a87d137f6155bfd316b28429b71c63763709486646f0ba0a0fc36db6906d"
+    },
+    {
+      "key": "ribbon-footer",
+      "path": "assets/ribbon-footer.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.8072,
+      "visibleBoundsAlpha16": [
+        0,
+        420,
+        2172,
+        641
+      ],
+      "purpose": "Low section/footer separator",
+      "suggestedZIndex": 1,
+      "sha256": "9b60bffd5e0febe2e6936fd3dc392c6c0b45c367076686dd7ed3e08d74d69265"
+    },
+    {
+      "key": "ribbon-ivory-front",
+      "path": "assets/ribbon-ivory-front.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.8925,
+      "visibleBoundsAlpha16": [
+        0,
+        186,
+        2172,
+        542
+      ],
+      "purpose": "Decorative low foreground ribbon, do not cover faces",
+      "suggestedZIndex": 15,
+      "sha256": "9c2d35a6e72f35af2d2237f9dd0d7315068b36bb83e5121bcee470df7a9efaa5"
+    },
+    {
+      "key": "ribbon-mint-back",
+      "path": "assets/ribbon-mint-back.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "hasAlphaChannel": true,
+      "expectedTransparent": true,
+      "nonOpaquePixelRatio": 0.4737,
+      "visibleBoundsAlpha16": [
+        35,
+        31,
+        2119,
+        693
+      ],
+      "purpose": "Decorative back hero ribbon",
+      "suggestedZIndex": 5,
+      "sha256": "9c6841adc80aed8d4092a23ac4efe45279440371bb04e1bd7de990223d64b654"
+    },
+    {
+      "key": "scene-bed",
+      "path": "assets/scene-bed.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "hasAlphaChannel": false,
+      "expectedTransparent": false,
+      "nonOpaquePixelRatio": 0.0,
+      "visibleBoundsAlpha16": null,
+      "purpose": "Bed product-card photograph",
+      "suggestedZIndex": 1,
+      "sha256": "55d1f47aa9025e97d6b610a7603756e46e9becb8a1395a31aa3685579c293442"
+    },
+    {
+      "key": "scene-bowl",
+      "path": "assets/scene-bowl.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "hasAlphaChannel": false,
+      "expectedTransparent": false,
+      "nonOpaquePixelRatio": 0.0,
+      "visibleBoundsAlpha16": null,
+      "purpose": "Bowl product-card photograph",
+      "suggestedZIndex": 1,
+      "sha256": "d24809ee04a97b4eedc0c16730f6da1b69cbf1cf30bd4e88a1cdb29e719b6cae"
+    },
+    {
+      "key": "scene-feather-wand",
+      "path": "assets/scene-feather-wand.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "hasAlphaChannel": false,
+      "expectedTransparent": false,
+      "nonOpaquePixelRatio": 0.0,
+      "visibleBoundsAlpha16": null,
+      "purpose": "Wand product-card photograph",
+      "suggestedZIndex": 1,
+      "sha256": "ed3329f233f28ddb5c8db921bb191461ca070315e77d8afad1cbb29d37119f7b"
+    },
+    {
+      "key": "text-free-composition",
+      "path": "assets/text-free-composition.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "hasAlphaChannel": false,
+      "expectedTransparent": false,
+      "nonOpaquePixelRatio": 0.0,
+      "visibleBoundsAlpha16": null,
+      "purpose": "Text-free composition guide; never deploy as full page",
+      "suggestedZIndex": null,
+      "sha256": "a2f150d3e2f704e8a15f4ff738be249fbff5503536f24f24ec04bc85d4a75763"
+    },
+    {
+      "key": "accent-rays",
+      "path": "assets/accent-rays.svg",
+      "format": "svg",
+      "viewBox": "0 0 64 52",
+      "visibleText": false,
+      "sha256": "67d4da649715ad44c61c874b85888bd083bb7c8d33adf17ec783ee12c090ff55"
+    },
+    {
+      "key": "cart",
+      "path": "assets/cart.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "visibleText": false,
+      "sha256": "b9fd5d477e6e37a964666fcb84e0bb0be3b5b8bca4464f033124bb2a1e667ef6"
+    },
+    {
+      "key": "chevron-down",
+      "path": "assets/chevron-down.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "visibleText": false,
+      "sha256": "d2efe6a335969896571c8698a909b2e5ab3dfb0c41a8d8928b1bc3595e85feb6"
+    },
+    {
+      "key": "chevron-right",
+      "path": "assets/chevron-right.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "visibleText": false,
+      "sha256": "b02d40a19e977028a0538c39f6aefc2853713e0778ce6d3cbdb56e60581d1cfb"
+    },
+    {
+      "key": "heart",
+      "path": "assets/heart.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "visibleText": false,
+      "sha256": "17023e536155228aa8ef27b13b15b909041e38951030a6bc9f3003ec1b332792"
+    },
+    {
+      "key": "paw",
+      "path": "assets/paw.svg",
+      "format": "svg",
+      "viewBox": "0 0 66 66",
+      "visibleText": false,
+      "sha256": "c54c5fb49f2596bbdf3ffc6a1d2403e0f177dd0e1b7aa894f639a7f7bf7b7c4f"
+    },
+    {
+      "key": "search",
+      "path": "assets/search.svg",
+      "format": "svg",
+      "viewBox": "0 0 24 24",
+      "visibleText": false,
+      "sha256": "1265965c41d327f40db4c9ea21bd182ebc34149878dea678cd901e166bef0357"
+    },
+    {
+      "key": "surface-card-ivory",
+      "path": "assets/surface-card-ivory.svg",
+      "format": "svg",
+      "viewBox": "0 0 600 470",
+      "visibleText": false,
+      "sha256": "5c4f16de0b3f3791b0e30c67bdf9e63cd326364c55fa3a93529950395ffaa63d"
+    },
+    {
+      "key": "surface-pill-ivory",
+      "path": "assets/surface-pill-ivory.svg",
+      "format": "svg",
+      "viewBox": "0 0 560 160",
+      "visibleText": false,
+      "sha256": "124c9c140c46c2cb1aade1d4a72c61a53219647ce122441c2d23c60a1bc95005"
+    },
+    {
+      "key": "surface-pill-mint",
+      "path": "assets/surface-pill-mint.svg",
+      "format": "svg",
+      "viewBox": "0 0 560 160",
+      "visibleText": false,
+      "sha256": "6e233d927f2a3426a9bb59fe0d0d7c355d505d95a903acc427d6d071c8ddc920"
+    },
+    {
+      "key": "underline-heart",
+      "path": "assets/underline-heart.svg",
+      "format": "svg",
+      "viewBox": "0 0 340 64",
+      "visibleText": false,
+      "sha256": "f10987191b8eb2971324bdc24bfd2c9cb03749a49664e89648e8d2a6fad5814a"
+    }
+  ]
+}

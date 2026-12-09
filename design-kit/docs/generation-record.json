@@ -1,0 +1,114 @@
+[
+  {
+    "key": "hero-dog",
+    "path": "assets/hero-dog.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the exact golden retriever from the top hero of the attached approved website. Preserve the same happy open mouth, warm golden fur, forward-facing head, lying forelegs and pose. Remove cat, blanket, all interface, all scenery and all lettering. Reconstruct the small fur/foreleg regions previously occluded by cat so this dog can be an independent animation layer. Full dog lying pose with both front paws visible, generously padded clean canvas. Photo-realistic, fur-edge detail. Genuinely transparent background.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-3c86130a-c3ca-40d3-83a2-6eeaad742064.png"
+  },
+  {
+    "key": "hero-cat",
+    "path": "assets/hero-cat.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the exact sleeping/content tabby-and-white cat from the top hero next to the golden retriever in the attached approved website. Preserve closed happy eyes, white chest and paws, tabby ears, head angle, body resting sideways. Remove dog, blanket, UI, scenery and all lettering. Reconstruct occluded fur naturally for an independent layer. Entire resting cat visible, generous clean padding, photorealistic fur. Genuinely transparent background.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-3351c0e0-a1a7-4a8b-a936-f9318623a68e.png"
+  },
+  {
+    "key": "hero-pets-together",
+    "path": "assets/hero-pets-together.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the approved hero golden retriever and sleeping tabby-and-white cat together in exactly the same arrangement and scale relationship as the supplied design. Dog behind/left with lying paws forward, cat resting against dog on right. Preserve their faces, fur colors and loving relaxed poses. Include a small mint knitted blanket base beneath their paws only. Remove every ribbon, background, button, logo, doodle and all text. Clean photorealistic duo isolated with true alpha transparency, no rectangular image backdrop. Wide composition, generous padding.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-4b0b33fe-fbe8-4a82-b8e2-e06c565e80b2.png"
+  },
+  {
+    "key": "blanket-mint",
+    "path": "assets/blanket-mint.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the soft pale sage-mint knitted blanket visible beneath the dog and cat in the reference hero. A low wide organic folded blanket mound, detailed chunky knitting, softly lit warm upper-left light. No animal, no product, no letters or UI or floor or backdrop. Wide transparent isolated foreground support element with smooth soft fabric silhouette and generous padding.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-67077898-9924-4322-add8-e43b3ccfe326.png"
+  },
+  {
+    "key": "product-bowl",
+    "path": "assets/product-bowl.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the green sage ceramic food bowl full of brown kibble, matching the bowl in the lower left product photograph of the approved design. Same rounded ceramic profile, cream paw emblem on front, lightly glazed matte sage, three-quarter product view and full uncut bowl. Paw is an image emblem, no lettering. Clean photorealistic packshot, upper-left soft warm light, no floor or UI or text, genuinely transparent background with generous padding.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-a09e6608-01b3-498b-8160-25a153236212.png"
+  },
+  {
+    "key": "product-feather-wand",
+    "path": "assets/product-feather-wand.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the pale wooden cat play wand with pink and pale mint feathers and small gold bell, matching the central product card in the reference. Preserve delicate fine feathers, wooden rod angled diagonally from upper left to lower right, fully visible rod and feather cluster. Transparent packshot, no surface, no background, no lettering, no cards, no UI. Exact pastel style and warm soft light.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-f4d0e363-b872-471b-80f3-144a276604f5.png"
+  },
+  {
+    "key": "product-collar",
+    "path": "assets/product-collar.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the sage green woven pet collar shown in the reference category chip. Full rolled oval collar in three-quarter view, brass/gold buckle, hanging gold paw-shaped charm and neat woven fabric texture. Photorealistic product packshot on genuinely transparent background, upper-left warm soft light, no animal, no backdrop, no UI and no lettering.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-f0f28f06-76a2-4a26-827b-9e65bb829393.png"
+  },
+  {
+    "key": "product-bed",
+    "path": "assets/product-bed.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Extract/recreate ONLY the sage green ribbed round pet bed from the lower right product card. Full oval circular bed, raised ribbed sage outer walls, thick cream fluffy interior cushion, tiny square tan front patch with graphical paw emblem and no lettering. Empty bed, no animal. Match product shape and warm soft light. Photorealistic whole-item packshot on genuinely transparent background, generous padding.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-f32e8620-a40f-4061-b268-10df206bf745.png"
+  },
+  {
+    "key": "background-cream",
+    "path": "assets/background-cream.png",
+    "expectedAlpha": false,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Create ONLY the clean warm ivory/cream background plate of the attached approved PatiKozmos design, removing ALL animals, products, cards, ribbons, controls, logos, doodles, shadows of missing objects and ALL text. Seamless softly warm cream paper/ceramic atmosphere with extremely subtle peach edge falloff and smooth natural light. Broad landscape 16:9 clean empty composition, no visible objects or marks. This is a background layer for a real website, no screenshot content.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-0b8ffa1e-af10-433e-9812-4e7a12aeda4a.png"
+  },
+  {
+    "key": "ribbon-mint-back",
+    "path": "assets/ribbon-mint-back.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Isolate/recreate ONLY the large soft sage-mint flowing sculptural ribbon behind the hero dog/cat, as a clean independent background layer. Broad low-contrast S-shaped mint paper/ceramic sweep rising gently on the right, softly rounded extruded cream edge, upper-left ambient light, sophisticated physically soft contact shadow intrinsic to ribbon only. Full wide ribbon silhouette, empty center suitable for pets in front. No animal, no product, no UI, no letters, no symbols or border. Genuinely transparent everywhere outside ribbon. Landscape approximately 3:1.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-989a8548-3575-4b0a-b3de-6d50a3e88a15.png"
+  },
+  {
+    "key": "ribbon-ivory-front",
+    "path": "assets/ribbon-ivory-front.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Isolate/recreate ONLY the low sweeping ivory front ribbon that crosses beneath the hero animals and above the category buttons in the reference. Wide landscape approximately 3:1, gently dips in the left-middle and rises smoothly at far right, layered thick creamy paper/soft ceramic edge, warm beige underside with natural diffuse shading. Entire ribbon has a smooth clean contour. All outside genuinely transparent. No background rectangle, no animals or UI or letters, no products. Keep ribbon height shallow so it can overlay the base of a hero without covering faces.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-717521ca-27ed-4427-98e5-01dd0bb5958c.png"
+  },
+  {
+    "key": "ribbon-footer",
+    "path": "assets/ribbon-footer.png",
+    "expectedAlpha": true,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Recreate ONLY the decorative bottom-page pale sage and warm ivory layered wave from the bottom edge of the approved design. Low wide gentle undulating strip, two overlapping soft cream and mint sculptural paper layers, warm light, rounded edges and fine contact shadows. Landscape approximately 3:1, full strip visible on true transparent background with no text, logos, objects, animals, panels or UI. Suitable as an independently animated page separator.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-a032cf76-a275-4c89-bad6-943fdd8f416c.png"
+  },
+  {
+    "key": "scene-bowl",
+    "path": "assets/scene-bowl.png",
+    "expectedAlpha": false,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Recreate the lower-left product-card photograph from the approved reference WITHOUT ANY TEXT OR UI OR CARD FRAME. Full sage ceramic kibble bowl with cream paw emblem on pale natural wood surface, soft ivory knitted fabric behind/right and softly defocused green leaves upper-left. Preserve approved palette, object appearance, warm directional light and photographic realism. Landscape 4:3 photograph with full bowl visible and safe crop margins. No letters, no prices, no buttons, no words, no graphic border, no watermark.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-a9cd1003-0e80-4f0a-a665-12cf952903eb.png"
+  },
+  {
+    "key": "scene-feather-wand",
+    "path": "assets/scene-feather-wand.png",
+    "expectedAlpha": false,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Recreate the lower-middle product-card photograph from the approved reference WITHOUT ANY TEXT OR UI OR CARD FRAME. Complete pale wooden cat wand diagonally across pale warm wood surface, delicate pale mint and pink feather cluster and a little gold bell, ivory chunky knit blanket softly behind. Exact gentle warm lighting and pastel palette, photographic realism. Landscape 4:3 with full wand and feathers within safe crop margins. No lettering, no prices, no buttons, no words, no graphic border, no watermark.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-cfe07e03-22c9-48bf-b98b-9459c9757f6a.png"
+  },
+  {
+    "key": "scene-bed",
+    "path": "assets/scene-bed.png",
+    "expectedAlpha": false,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Recreate the lower-right product-card photograph from the approved reference WITHOUT ANY TEXT OR UI OR CARD FRAME. Empty sage ribbed round cat/dog bed with cream fluffy cushion on an ivory textured rug, warm cream background and subtly blurred plant at left. Small tan square front patch with paw graphic only. Preserve full bed, approved soft sage and warm ivory tones, beautiful photographic detail and upper-left soft light. Landscape 4:3 with safe crop margins. No text, prices, buttons, words, frame or watermark.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-696fcd74-5b54-4c8d-bd93-e292dee42e11.png"
+  },
+  {
+    "key": "text-free-composition",
+    "path": "assets/text-free-composition.png",
+    "expectedAlpha": false,
+    "generationPrompt": "Use case: precise-object-edit / background-extraction. The supplied image is the approved design and appearance reference. We are preparing individual reusable website assets, WITHOUT any new 3D models. Preserve the selected object's approved identity, proportions, palette and soft lighting. No typography or watermarks anywhere. Render at high resolution, clean edges and professional photo/asset quality. Create an accurately matched text-free edition of this entire approved website composition. Preserve the same layout, golden retriever and cat arrangement, sage/ivory sculptural ribbons, pill button surfaces, four category objects and three bottom product photographs. Remove EVERY word, every letter, every number, all brand typography, navigation labels, button text, headings and product captions; reconstruct those areas with their original clean blank surfaces. Keep graphic paw emblems and simple icon shapes only. No new objects. This is a text-free visual composition guide, not the implementation. Match aspect and quality of original reference.",
+    "source": "C:\\Users\\PC\\.codex\\generated_images\\01a20fab-cf5b-71d3-a501-5b9205b56353\\exec-2d9a92a8-01ee-4e60-bd5f-e22529a5863d.png"
+  }
+]
