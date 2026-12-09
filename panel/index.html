@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pati Paneli — PatiKozmos</title>
+    <meta name="description" content="Evcil dostunuzun günlük rutini, yürüyüşleri, aşı ve bakım hatırlatıcıları, öğün planı ve kimlik kartı tek yerde. Ücretsiz, hesap gerektirmez; veriler cihazınızda kalır." />
+    <meta name="theme-color" content="#FBF2E8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/app-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pati Paneli" />
+    <script type="module" src="/src/panel/panel.js"></script>
+  </head>
+  <body class="panel-page">
+    <a class="skip-link" href="#view">İçeriğe geç</a>
+
+    <header class="site-header" id="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="PatiKozmos mağazasına dön">
+          <img class="brand-paw" src="/icons/paw.svg" alt="" width="48" height="48" />
+          <span class="brand-word">PatiKozmos</span>
+        </a>
+        <nav class="site-nav" aria-label="Ana gezinme">
+          <ul>
+            <li><a href="/" class="nav-link">Mağaza</a></li>
+            <li><a href="/#rutin" class="nav-link">Pati Rutini</a></li>
+            <li><a href="/panel/" class="nav-link is-current" aria-current="page">Pati Paneli</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="pill pill--ivory install-btn" id="install-btn" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+            <span>Uygulamayı yükle</span>
+          </button>
+          <a class="pill pill--mint cart-btn" href="/#sepet">
+            <img src="/icons/cart.svg" alt="" width="24" height="24" />
+            <span class="cart-label">Sepet</span>
+            <span class="cart-count" id="bag-count">0</span>
+            <span class="sr-only" id="bag-sr">: sepette 0 ürün</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="ana-icerik" class="wrap panel-main">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow"><img src="/icons/paw.svg" alt="" width="20" height="20" /> Ücretsiz · hesap gerekmez</p>
+          <h1 class="panel-title">Pati Paneli</h1>
+          <p class="panel-lead">Onun gününü tek yerden takip edin. Bilgileriniz yalnızca bu cihazda saklanır.</p>
+        </div>
+        <div class="pet-switch" id="pet-switch" role="group" aria-label="Dost seçin"></div>
+      </div>
+
+      <div class="panel-layout" id="panel-layout">
+        <nav class="panel-tabs" id="panel-tabs" aria-label="Panel bölümleri">
+          <a href="#bugun" data-view="bugun">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.2 2.4 2.4 4.8-5" /></svg><span>Bugün</span>
+          </a>
+          <a href="#hatirlatici" data-view="hatirlatici">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M8 3v4m8-4v4M3.5 10h17" /></svg><span>Hatırlatıcı</span>
+          </a>
+          <a href="#ogun" data-view="ogun">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-1.6 6.2a2.5 2.5 0 0 1-2.4 1.8H8a2.5 2.5 0 0 1-2.4-1.8L4 12Z" /><path d="M8 9c0-2 1.8-3 4-3s4 1 4 3" /></svg><span>Öğün</span>
+          </a>
+          <a href="#kimlik" data-view="kimlik">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" /><circle cx="9" cy="12" r="2.3" /><path d="M14 10.5h4M14 13.5h3" /></svg><span>Kimlik</span>
+          </a>
+          <a href="#dostlar" data-view="dostlar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8" /><circle cx="11" cy="6" r="1.8" /><circle cx="15.5" cy="6.5" r="1.8" /><circle cx="18.5" cy="10" r="1.8" /><path d="M8 17c.6-3 2.4-4.6 4.5-4.6S16.6 14 17 17c.4 2.6-2.4 2.8-4.5 1.6C10.4 19.8 7.5 19.6 8 17Z" /></svg><span>Dostlar</span>
+          </a>
+        </nav>
+        <section class="panel-view" id="view" tabindex="-1" aria-labelledby="view-title"></section>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--panel">
+      <div class="footer-body">
+        <div class="wrap footer-inner">
+          <a class="brand brand--sm" href="/" aria-label="PatiKozmos mağazası">
+            <img class="brand-paw" src="/icons/paw.svg" alt="" width="36" height="36" />
+            <span class="brand-word">PatiKozmos</span>
+          </a>
+          <ul class="footer-nav">
+            <li><a href="/">Mağaza</a></li>
+            <li><a href="/#urunler">Ürünler</a></li>
+            <li><a href="/#rutin">Pati Rutini</a></li>
+          </ul>
+        </div>
+        <p class="wrap footer-note">Pati Paneli bir takip aracıdır; veteriner tavsiyesi yerine geçmez. Veriler yalnızca bu cihazdaki tarayıcıda tutulur, sunucuya gönderilmez.</p>
+      </div>
+    </footer>
+
+    <!-- Dost ekle / düzenle -->
+    <dialog class="sheet small-dialog" id="pet-dialog" aria-labelledby="pet-dlg-title">
+      <form id="pet-form" novalidate>
+        <div class="dlg-top">
+          <h2 id="pet-dlg-title">Dost ekle</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Kapat">×</button>
+        </div>
+        <div class="field">
+          <label for="pf-name">Adı</label>
+          <input id="pf-name" name="name" type="text" maxlength="30" autocomplete="off" required aria-describedby="pf-msg" />
+        </div>
+        <fieldset class="field">
+          <legend>Türü</legend>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="species" value="kopek" checked /><span>Köpek</span></label>
+            <label class="choice"><input type="radio" name="species" value="kedi" /><span>Kedi</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="pf-birth">Doğum tarihi <small>(isteğe bağlı, yaklaşık olabilir)</small></label>
+          <input id="pf-birth" name="birth" type="date" />
+        </div>
+        <div class="field">
+          <span class="field-label" id="pf-photo-label">Fotoğraf <small>(isteğe bağlı)</small></span>
+          <div class="photo-pick">
+            <span class="avatar avatar--lg" id="pf-preview" aria-hidden="true"></span>
+            <label class="pill pill--ivory file-pill">
+              <input id="pf-photo" type="file" accept="image/*" aria-labelledby="pf-photo-label" />
+              Fotoğraf seç
+            </label>
+            <button class="text-btn" type="button" id="pf-photo-clear" hidden>Kaldır</button>
+          </div>
+        </div>
+        <p class="form-msg" id="pf-msg" role="status" aria-live="polite"></p>
+        <button class="pill pill--mint pill--block" type="submit" id="pf-submit">Kaydet</button>
+      </form>
+    </dialog>
+
+    <!-- Onay -->
+    <dialog class="sheet small-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 id="confirm-title">Emin misiniz?</h2>
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="dlg-actions">
+        <button class="pill pill--ivory" type="button" data-close>Vazgeç</button>
+        <button class="pill pill--danger" type="button" id="confirm-ok">Sil</button>
+      </div>
+    </dialog>
+
+    <!-- Yükleme yardımı (iOS vb.) -->
+    <dialog class="sheet small-dialog" id="install-dialog" aria-labelledby="install-title">
+      <div class="dlg-top">
+        <h2 id="install-title">Telefonunuza ekleyin</h2>
+        <button class="icon-btn icon-btn--sm" type="button" data-close aria-label="Kapat">×</button>
+      </div>
+      <ol class="steps">
+        <li><strong>iPhone / iPad (Safari):</strong> Paylaş düğmesine dokunun, ardından “Ana Ekrana Ekle”yi seçin.</li>
+        <li><strong>Android (Chrome):</strong> Sağ üstteki menüden “Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.</li>
+        <li><strong>Bilgisayar (Chrome / Edge):</strong> Adres çubuğundaki yükleme simgesine tıklayın.</li>
+      </ol>
+      <p class="fine">Yüklenen uygulama bu sayfanın aynısıdır; çevrimdışı da açılır ve verileriniz cihazda kalır.</p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

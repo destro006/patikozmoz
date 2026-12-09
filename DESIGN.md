@@ -48,3 +48,7 @@ Hareket azaltma tercihinde bütün katmanlar son hâlinde durağandır; hiçbir 
 - ≤900px: tek sütun hero (metin → dostlar), 2×2 kapsül, gezinme ikinci satırda.
 - ≤760px: tek sütun kart, ürün detayı tam yükseklikte alt sayfa + yapışkan fiyat/eylem alanı.
 - ≤480px: Pati Rutini kapsülü yüzlerin üzerine binmesin diye gizlenir (bağlantı menüde ve ikinci düğmede).
+
+## Pati Paneli
+
+Mağazayla aynı belirteçleri kullanır (`src/styles.css` içe aktarılır, ek bileşenler `src/panel/panel.css`). Kartlar fildişi yüzey + `--e2`; seçili sekme ve dost çipi mint yüzey. Masaüstünde solda yapışkan sekme sütunu, 900px altında yatay sekme şeridi, 760px altında güvenli alanı gözeten alt sekme çubuğu (uygulama hissi). Onay kutuları 54px satırlar, tüm hedefler ≥44px. Kilo ve hafta grafikleri satır içi SVG; rutin mint-deep, yürüyüş sıcak bej (#E3B787). Yazdırmada yalnızca 85,6×54 mm kimlik kartı basılır. Hareketi azalt tercihinde görünüm geçişleri ve onay animasyonları kapanır.

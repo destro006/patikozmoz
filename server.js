@@ -22,6 +22,7 @@ const TYPES = {
   '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
 };
 
 async function resolveFile(urlPath) {
@@ -37,7 +38,7 @@ async function resolveFile(urlPath) {
     const s = await stat(full);
     if (s.isDirectory()) {
       const idx = join(full, 'index.html');
-      return { path: idx, size: (await stat(idx)).size };
+      return { path: idx, size: (await stat(idx)).size, dir: true };
     }
     return { path: full, size: s.size };
   } catch {
@@ -55,12 +56,20 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Bulunamadı');
     return;
   }
+  // /panel → /panel/ (göreli bağlantılar ve hizmet çalışanı kapsamı tutarlı olsun)
+  const [pathPart, query = ''] = (req.url || '/').split('?');
+  if (file.dir && !pathPart.endsWith('/')) {
+    res.writeHead(301, { Location: `${pathPart}/${query ? `?${query}` : ''}` }).end();
+    return;
+  }
   const ext = extname(file.path);
   const hashed = req.url.startsWith('/assets/');
+  // hizmet çalışanı ve manifest her zaman tazelensin
+  const fresh = ext === '.html' || /\/(sw\.js|manifest\.webmanifest)$/.test(pathPart);
   res.writeHead(200, {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Content-Length': file.size,
-    'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=604800',
+    'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : fresh ? 'no-cache' : 'public, max-age=604800',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   });

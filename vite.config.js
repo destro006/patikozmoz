@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 import { IMAGES } from './src/data.js';
 import { pictureHTML } from './src/picture.js';
 
@@ -18,6 +19,15 @@ const responsivePictures = () => ({
 
 export default defineConfig({
   plugins: [responsivePictures()],
+  // iki sayfa: mağaza (/) ve müşteri paneli (/panel/)
+  build: {
+    rolldownOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        panel: fileURLToPath(new URL('./panel/index.html', import.meta.url)),
+      },
+    },
+  },
   // Railway gibi barındırma ortamlarında `npm start` (vite preview) her alan adından erişilebilsin
   preview: { host: '0.0.0.0', allowedHosts: true },
 });

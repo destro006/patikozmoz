@@ -636,7 +636,24 @@ addEventListener(
 );
 onScroll();
 
+/* ---------------- Panelden gelen bağlantılar ---------------- */
+// /#sepet → sepeti aç; /?urun=<id>#urunler → ürün ayrıntısını aç
+function handleDeepLink() {
+  const id = new URLSearchParams(location.search).get('urun');
+  if (id && byId[id]) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    const card = $(`.product-visual[data-view="${id}"]`);
+    openProduct(id, card);
+  } else if (location.hash === '#sepet') {
+    history.replaceState(null, '', location.pathname);
+    openDialog(drawer, $('#bag-trigger'));
+    $('[data-close]', drawer).focus();
+  }
+}
+handleDeepLink();
+addEventListener('hashchange', () => location.hash === '#sepet' && handleDeepLink());
+
 /* ---------------- Hareket ---------------- */
 syncFavs();
 setupMotion({ reduceMotion, finePointer });
-setupReveal({ reduceMotion, selector: '.cat, .product, .routine-card, .news-card' });
+setupReveal({ reduceMotion, selector: '.cat, .product, .routine-card, .app-card, .news-card' });
