@@ -8,7 +8,7 @@
 npm install
 npm run dev        # geliştirme sunucusu
 npm run build      # dist/ üretir
-npm start          # derlenmiş sürümü $PORT (varsayılan 4173) üzerinde sunar
+npm start          # dist/ klasörünü server.js ile $PORT (varsayılan 4173) üzerinde sunar
 ```
 
 ## Yapı
@@ -28,7 +28,7 @@ Hikâye bölümünün arka plan ışığı okunan ana göre değişir; masaüst�
 
 ## Railway
 
-`railway.json` hazır: derleme `npm run build`, başlatma `npm start` (`$PORT` kullanır). Railway'de "Deploy from GitHub repo" ile bu depoyu bağlarsanız her `git push` otomatik olarak yeniden yayınlanır.
+`railway.json` hazır: derleme `npm run build`, başlatma `npm start` (`node server.js`, `$PORT` kullanır, IPv4+IPv6 dinler). Railway'de "Deploy from GitHub repo" ile bu depoyu bağlarsanız her `git push` otomatik olarak yeniden yayınlanır.
 
 ## Önizleme sınırları
 
