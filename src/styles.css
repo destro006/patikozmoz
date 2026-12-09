@@ -183,7 +183,7 @@ main:focus { outline: none; }
 /* =========================================================
    HİKÂYE — GÜN IŞIĞI
    ========================================================= */
-.story { --tone: var(--tone-sabah); background: var(--tone); transition: background-color 1.1s ease; padding: var(--s8) 0 calc(var(--s9) + var(--r-xl)); }
+.story { --tone: var(--tone-sabah); background: var(--tone); overflow-x: clip; transition: background-color 1.1s ease; padding: var(--s8) 0 calc(var(--s9) + var(--r-xl)); }
 .story[data-tone='merak'] { --tone: var(--tone-merak); }
 .story[data-tone='yuruyus'] { --tone: var(--tone-yuruyus); }
 .story[data-tone='ogun'] { --tone: var(--tone-ogun); }
