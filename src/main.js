@@ -1,6 +1,6 @@
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
-import '@fontsource-variable/newsreader/wght.css';
-import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import './styles.css';
 
 import { PRODUCTS, CATEGORIES, MOMENTS, LABELS } from './data.js';
@@ -41,12 +41,26 @@ function addToCart(id, qty = 1) {
   toast(`${p.name} sepete eklendi · ${cart.count()} ürün`);
 }
 
+// "Sepete ekle" düğmesinde kısa, görünür onay
+function confirmButton(btn) {
+  if (!btn || btn.dataset.busy) return;
+  btn.dataset.busy = '1';
+  const html = btn.innerHTML;
+  btn.classList.add('is-added');
+  btn.innerHTML = btn.classList.contains('pick-add') ? '✓' : 'Eklendi <span aria-hidden="true">✓</span>';
+  setTimeout(() => {
+    btn.innerHTML = html;
+    btn.classList.remove('is-added');
+    delete btn.dataset.busy;
+  }, 1400);
+}
+
 function renderCart() {
   const items = cart.items();
   const count = cart.count();
   bagCount.textContent = count;
   bagCount.setAttribute('aria-label', `Sepette ${count} ürün`);
-  $('#cart-sub').textContent = `${count} ürün`;
+  $('#cart-sub').textContent = `${count} ürün · önizleme`;
   $('#cart-subtotal').textContent = formatPrice(cart.subtotal());
   $('#cart-foot').hidden = items.length === 0;
   $('#cart-msg').textContent = '';
@@ -159,11 +173,11 @@ function openProduct(id) {
   $('#pd-content').innerHTML = `
     <button class="icon-btn pd-close" type="button" data-close aria-label="Ürün detayını kapat">×</button>
     <div class="pd-media">
-      ${pictureHTML(p.image, { alt: p.alt, sizes: '(min-width: 900px) 440px, 90vw', style: `object-position:${p.focus}` })}
+      ${pictureHTML(p.image, { alt: p.alt, sizes: '(min-width: 900px) 560px, 100vw', style: `object-position:${p.focus}` })}
       ${p.secondaryImage ? `<div class="pd-secondary">${pictureHTML(p.secondaryImage, { alt: p.secondaryAlt, sizes: '160px' })}</div>` : ''}
     </div>
     <div class="pd-body">
-      <p class="pd-moment"><time>${m.time}</time> ${esc(m.label)} · ${esc(p.category)}</p>
+      <p class="pd-moment"><time>${m.time}</time> ${esc(m.label === p.category ? m.label : `${m.label} · ${p.category}`)}</p>
       <h2 id="pd-title">${esc(p.name)}</h2>
       <p class="pd-benefit">${esc(p.benefit)}</p>
       <dl class="pd-specs">
@@ -207,7 +221,10 @@ document.addEventListener('click', (e) => {
   const view = e.target.closest('[data-view]');
   if (view) return openProduct(view.dataset.view);
   const add = e.target.closest('[data-add]');
-  if (add) addToCart(add.dataset.add);
+  if (add) {
+    addToCart(add.dataset.add);
+    confirmButton(add);
+  }
 });
 
 /* ---------------- Catalog ---------------- */
@@ -218,17 +235,18 @@ let activeCat = 'Tümü';
 function productCard(p) {
   const m = MOMENTS[p.category];
   return `
-  <li class="card reveal is-in">
+  <li class="card">
     <button class="card-media" type="button" data-view="${p.id}" aria-label="${esc(p.name)} ürününü incele">
       ${pictureHTML(p.image, { alt: p.alt, sizes: '(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 92vw', style: `object-position:${p.focus}` })}
-      <span class="card-moment"><time>${m.time}</time> ${esc(p.category)}</span>
+      <span class="card-moment"><time>${m.time}</time> ${esc(m.label)}</span>
+      <span class="card-peek" aria-hidden="true">Detaylar</span>
     </button>
     <div class="card-body">
       <div class="card-title-row">
         <h3 class="card-title">${esc(p.name)}</h3>
         <p class="card-price"><span class="sr-only">Örnek fiyat: </span>${formatPrice(p.price)}</p>
       </div>
-      <p class="card-species">${esc(speciesText(p))}</p>
+      <p class="card-species">${esc(p.category)} · ${esc(speciesText(p))}</p>
       <p class="card-benefit">${esc(p.benefit)}</p>
       <div class="card-actions">
         <button class="btn btn--outline btn--sm" type="button" data-view="${p.id}">İncele<span class="sr-only">: ${esc(p.name)}</span></button>
@@ -241,7 +259,8 @@ function productCard(p) {
 function renderFilters() {
   filtersEl.innerHTML = CATEGORIES.map((c) => {
     const n = c === 'Tümü' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c).length;
-    return `<button type="button" class="pill" aria-pressed="${c === activeCat}" data-cat="${c}">${c}<span class="pill-n" aria-hidden="true">${n}</span></button>`;
+    const t = MOMENTS[c]?.time;
+    return `<button type="button" class="pill" aria-pressed="${c === activeCat}" data-cat="${c}">${t ? `<time aria-hidden="true">${t}</time>` : ''}${c}<span class="pill-n" aria-hidden="true">${n}</span></button>`;
   }).join('');
 }
 
@@ -376,7 +395,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Koyu bölümler (hero, gece bölümü, bülten) üzerindeyken başlık koyu temada kalır.
-const darkZones = $$('.hero, .chapter--night, .newsletter, .site-footer');
+const darkZones = $$('.hero, .night');
 function updateHeader() {
   const y = header.offsetHeight / 2;
   const onDark = darkZones.some((z) => {
@@ -387,37 +406,79 @@ function updateHeader() {
   header.classList.toggle('is-scrolled', window.scrollY > 8);
 }
 
-/* ---------------- Hikâye ilerleme çizgisi + parallax ---------------- */
-const chapters = $$('.chapter');
-const rail = $('#rail-progress');
-const railLen = rail ? rail.getTotalLength() : 0;
-if (rail) {
-  rail.style.strokeDasharray = railLen;
-  rail.style.strokeDashoffset = railLen;
-}
-const stops = $$('.rail-stops li');
-const chaptersBox = $('.chapters');
-
-function updateStory() {
-  const vh = window.innerHeight;
-  const box = chaptersBox.getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, (vh * 0.5 - box.top) / box.height));
-  if (rail) rail.style.strokeDashoffset = railLen * (1 - progress);
-
-  let active = null;
-  chapters.forEach((c) => {
-    const r = c.getBoundingClientRect();
-    if (r.top < vh * 0.55) active = c.dataset.chapter;
+/* ---------------- Günün yörüngesi: ufuk durakları, ton, pusula, derinlik ---------------- */
+const horizonLine = $('#horizon-line');
+const horizonStops = $$('#horizon-stops li');
+function placeHorizon() {
+  if (!horizonLine) return;
+  const len = horizonLine.getTotalLength();
+  horizonStops.forEach((li) => {
+    const pt = horizonLine.getPointAtLength(len * Number(li.dataset.at));
+    li.style.left = `${(pt.x / 1440) * 100}%`;
+    li.style.top = `${(pt.y / 160) * 100}%`;
   });
-  stops.forEach((s) => s.classList.toggle('is-active', s.dataset.stop === active));
-  $$('.day-dial a').forEach((a) => a.classList.toggle('is-active', a.hash === `#${active}`));
+}
+placeHorizon();
 
+const story = $('#hikaye');
+const chapters = $$('[data-chapter]');
+const compass = $('#compass');
+const compassArc = $('#compass-arc');
+const compassDot = $('#compass-dot');
+const compassLen = compassArc.getTotalLength();
+// Sayfadaki her durağın saati ve adı; pusula bunlar arasında ilerler.
+const STOPS = [
+  { el: $('#top'), time: '06:40', label: 'Şafak' },
+  { el: $('#sabah'), time: '07:00', label: 'Sabah' },
+  { el: $('#merak'), time: '10:30', label: 'Oyun' },
+  { el: $('#yuruyus'), time: '16:00', label: 'Yürüyüş' },
+  { el: $('#ogun'), time: '18:30', label: 'Öğün' },
+  { el: $('#urunler'), time: '19:00', label: 'Seçki' },
+  { el: $('#rutin'), time: '20:00', label: 'Rutin' },
+  { el: $('#aksam'), time: '22:00', label: 'Dinlenme' },
+  { el: $('#bulten'), time: '23:00', label: 'Gece' },
+];
+let lastStop = -1;
+
+function updateJourney() {
+  const vh = window.innerHeight;
+  const mid = vh * 0.5;
+
+  // aktif bölüm
+  let activeChapter = null;
+  chapters.forEach((c) => {
+    if (c.getBoundingClientRect().top < vh * 0.6) activeChapter = c.dataset.chapter;
+  });
+  $$('#horizon-stops a').forEach((a) => a.classList.toggle('is-active', a.hash === `#${activeChapter}`));
+
+  // hikâye bölümünün ışığı, okunan bölüme göre değişir
+  const toneEl = chapters.filter((c) => c.closest('#hikaye')).reverse().find((c) => c.getBoundingClientRect().top < vh * 0.6);
+  story.dataset.tone = toneEl ? toneEl.dataset.tone : 'sabah';
+
+  // pusula
+  let idx = 0;
+  STOPS.forEach((s, i) => {
+    if (s.el && s.el.getBoundingClientRect().top < mid) idx = i;
+  });
+  if (idx !== lastStop) {
+    lastStop = idx;
+    $('#compass-time').textContent = STOPS[idx].time;
+    $('#compass-label').textContent = STOPS[idx].label;
+  }
+  const docH = document.documentElement.scrollHeight - vh;
+  const f = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+  const pt = compassArc.getPointAtLength(compassLen * f);
+  compassDot.setAttribute('cx', pt.x.toFixed(2));
+  compassDot.setAttribute('cy', pt.y.toFixed(2));
+  compass.classList.toggle('is-on', window.scrollY > vh * 0.6);
+  compass.classList.toggle('is-night', header.dataset.theme === 'dark');
+
+  // hafif derinlik: ürün iç görselleri (yalnızca geniş ekranda)
   if (!reduceMotion.matches && window.innerWidth > 760) {
     $$('[data-depth]').forEach((el) => {
       const r = el.parentElement.getBoundingClientRect();
-      const raw = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.depth);
-      const offset = Math.max(-28, Math.min(28, raw)); // hafif derinlik, kompozisyonu bozmayacak kadar
-      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      const raw = (r.top + r.height / 2 - mid) * Number(el.dataset.depth);
+      el.style.setProperty('--depth', `${Math.max(-24, Math.min(24, raw)).toFixed(1)}px`);
     });
   }
 }
@@ -428,12 +489,15 @@ function onScroll() {
   ticking = true;
   requestAnimationFrame(() => {
     updateHeader();
-    updateStory();
+    updateJourney();
     ticking = false;
   });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('resize', onScroll);
+window.addEventListener('resize', () => {
+  placeHorizon();
+  onScroll();
+});
 onScroll();
 
 /* ---------------- Reveal ---------------- */

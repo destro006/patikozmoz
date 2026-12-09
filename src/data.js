@@ -20,8 +20,8 @@ export const CATEGORIES = ['Tümü', 'Beslenme', 'Oyun', 'Yürüyüş', 'Dinlenm
 // Günün hangi anına ait olduğu: hikâye bölümleriyle katalog arasında bağ kurar.
 export const MOMENTS = {
   Oyun: { time: '10:30', label: 'Merak ve oyun', chapter: 'merak' },
-  Yürüyüş: { time: '17:00', label: 'Yürüyüş', chapter: 'yuruyus' },
-  Beslenme: { time: '19:30', label: 'Öğün ve bakım', chapter: 'ogun' },
+  Yürüyüş: { time: '16:00', label: 'Yürüyüş', chapter: 'yuruyus' },
+  Beslenme: { time: '18:30', label: 'Öğün ve bakım', chapter: 'ogun' },
   Dinlenme: { time: '22:00', label: 'Akşam dinginliği', chapter: 'aksam' },
 };
 

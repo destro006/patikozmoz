@@ -18,4 +18,6 @@ const responsivePictures = () => ({
 
 export default defineConfig({
   plugins: [responsivePictures()],
+  // Railway gibi barındırma ortamlarında `npm start` (vite preview) her alan adından erişilebilsin
+  preview: { host: '0.0.0.0', allowedHosts: true },
 });
