@@ -6,6 +6,16 @@
     radial-gradient(700px 480px at -10% 30%, rgba(255, 252, 245, 0.9), transparent 70%),
     var(--cream);
 }
+/* panelde dekoratif şerit yok: gölgeler kesilmesin, yatay taşma gövdede engellensin */
+.panel-page {
+  overflow-x: clip;
+}
+.panel-page main.panel-main {
+  overflow-x: visible;
+}
+.panel-page .site-header.is-scrolled {
+  background: rgba(251, 242, 232, 0.97);
+}
 .panel-main {
   padding-block: clamp(12px, 3vw, 36px) var(--s7);
 }
@@ -1314,8 +1324,8 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     width: calc(100% + 2 * var(--gutter));
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 4px var(--gutter) 10px;
+    margin: 0 calc(-1 * var(--gutter)) -22px;
+    padding: 4px var(--gutter) 30px;
     scrollbar-width: none;
   }
   .pet-chip {
